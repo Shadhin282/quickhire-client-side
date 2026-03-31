@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Navbar";
+import { ToastProvider } from "@/lib/toast";
+import { AuthProvider } from "@/lib/auth-context";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -11,6 +15,12 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+
+const clashDisplay = Space_Grotesk({
+  variable: "--font-clash-display",
+  subsets: ["latin"],
+  weight: "variable",
+})
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -25,9 +35,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${clashDisplay.variable}  h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col ">
+        <AuthProvider>
+          <ToastProvider>
+            <Header/>
+            {children}
+            <Footer />
+          </ToastProvider>
+        </AuthProvider>
+      </body>
     </html>
   );
 }
