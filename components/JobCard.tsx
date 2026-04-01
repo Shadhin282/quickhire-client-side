@@ -2,6 +2,7 @@ import React from 'react';
 
 import { MapPinIcon, ClockIcon, ArrowRightIcon } from 'lucide-react';
 import Link from 'next/link';
+import type { Job } from '@/lib/types';
 
 interface JobCardProps {
   job: Job;

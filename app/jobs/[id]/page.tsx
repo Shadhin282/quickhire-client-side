@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
 import { useToast } from '@/lib/toast';
+import type { Job } from '@/lib/types';
 import {
   ArrowLeftIcon,
   MapPinIcon,
@@ -15,22 +16,7 @@ import {
   Loader2Icon
 } from 'lucide-react';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1';
-
-interface Job {
-  id: string;
-  title: string;
-  company: string;
-  location: string;
-  salary: string;
-  description: string;
-  type: string;
-  category: string;
-  requirements: string[];
-  benefits: string[];
-  tags: string[];
-  postedAt: string;
-}
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://quickhire-server-kappa.vercel.app/api/v1';
 
 const getTagColor = (tag: string) => {
   switch (tag) {

@@ -4,26 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { BriefcaseIcon } from 'lucide-react';
 import { SearchFilters } from '@/components/SearchFilters';
 import { JobCard } from '@/components/JobCard';
-
-// Interface for Job data from backend
-interface Job {
-  id: string;
-  title: string;
-  company: string;
-  category: string;
-  location: string;
-  description: string;
-  [key: string]: any;
-}
-
-// Interface for filter parameters to send to backend
-interface JobFilters {
-  searchQuery: string;
-  category: string;
-  location: string;
-  page?: number;
-  limit?: number;
-}
+import type { Job, JobFilters } from '@/lib/types';
 
 export default function JobListingsPage() {
   const [jobs, setJobs] = useState<Job[]>([]);

@@ -3,13 +3,15 @@
  * Centralized API calls for the client application
  */
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api';
+import type {
+  Job,
+  Application,
+  ApiResponse,
+  LoginResponse,
+  JobApplicationRequest,
+} from './types';
 
-interface ApiResponse<T> {
-  success: boolean;
-  message: string;
-  data: T;
-}
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000/api';
 
 /**
  * Fetch all jobs with optional filters
@@ -18,7 +20,7 @@ export const fetchJobs = async (
   search?: string,
   category?: string,
   location?: string
-): Promise<any[]> => {
+): Promise<Job[]> => {
   try {
     const queryParams = new URLSearchParams();
     if (search) queryParams.append('search', search);
@@ -33,7 +35,7 @@ export const fetchJobs = async (
       throw new Error(`HTTP error! status: ${response.status}`);
     }
 
-    const result = await response.json() as ApiResponse<any[]>;
+    const result = await response.json() as ApiResponse<Job[]>;
 
     if (result.success) {
       return result.data || [];
@@ -49,7 +51,7 @@ export const fetchJobs = async (
 /**
  * Fetch a single job by ID
  */
-export const fetchJobById = async (id: string): Promise<any> => {
+export const fetchJobById = async (id: string): Promise<Job> => {
   try {
     const response = await fetch(`${API_URL}/jobs/${id}`);
 
@@ -57,7 +59,7 @@ export const fetchJobById = async (id: string): Promise<any> => {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
 
-    const result = await response.json() as ApiResponse<any>;
+    const result = await response.json() as ApiResponse<Job>;
 
     if (result.success) {
       return result.data;
@@ -73,7 +75,7 @@ export const fetchJobById = async (id: string): Promise<any> => {
 /**
  * Create a new job (Admin only)
  */
-export const createJob = async (jobData: any): Promise<any> => {
+export const createJob = async (jobData: Partial<Job>): Promise<Job> => {
   try {
     const response = await fetch(`${API_URL}/jobs`, {
       method: 'POST',
@@ -87,7 +89,7 @@ export const createJob = async (jobData: any): Promise<any> => {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
 
-    const result = await response.json() as ApiResponse<any>;
+    const result = await response.json() as ApiResponse<Job>;
 
     if (result.success) {
       return result.data;
@@ -127,7 +129,7 @@ export const deleteJob = async (id: string): Promise<void> => {
 /**
  * Apply for a job
  */
-export const applyForJob = async (applicationData: any): Promise<any> => {
+export const applyForJob = async (applicationData: JobApplicationRequest): Promise<Application> => {
   try {
     const response = await fetch(`${API_URL}/applications`, {
       method: 'POST',
@@ -141,7 +143,7 @@ export const applyForJob = async (applicationData: any): Promise<any> => {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
 
-    const result = await response.json() as ApiResponse<any>;
+    const result = await response.json() as ApiResponse<Application>;
 
     if (result.success) {
       return result.data;

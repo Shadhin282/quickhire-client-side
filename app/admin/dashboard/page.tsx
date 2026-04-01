@@ -126,6 +126,12 @@ export default function AdminDashboard() {
     try {
       setSubmitting(true);
       const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+      const token = localStorage.getItem('token');
+
+      if (!token) {
+        showToast('Authentication token not found. Please login again.', 'error');
+        return;
+      }
 
       // Parse requirements and benefits from textarea
       const requirements = formData.requirements
@@ -163,6 +169,7 @@ export default function AdminDashboard() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'Authorization': token,
         },
         body: JSON.stringify(jobData),
       });
@@ -202,9 +209,19 @@ export default function AdminDashboard() {
     try {
       setDeleting(jobId);
       const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+      const token = localStorage.getItem('token');
+
+      if (!token) {
+        showToast('Authentication token not found. Please login again.', 'error');
+        setDeleting(null);
+        return;
+      }
 
       const response = await fetch(`${apiUrl}/jobs/${jobId}`, {
         method: 'DELETE',
+        headers: {
+          'Authorization': token,
+        },
       });
 
       const result = await response.json();
