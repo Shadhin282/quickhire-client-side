@@ -517,6 +517,6 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ### Made with ❤️ by the QuickHire Team
 
-**[Live Demo](https://quickhire.vercel.app)** • **[Report Bug](../../issues)** • **[Request Feature](../../issues)**
+**[Live Demo](https://quickhire-project.vercel.app/)** • **[Report Bug](../../issues)** • **[Request Feature](../../issues)**
 
 </div>
